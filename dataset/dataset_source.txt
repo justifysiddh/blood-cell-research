@@ -1,0 +1,5 @@
+Dataset: BCCD
+Repository: https://github.com/Shenggan/BCCD_Dataset.git
+Commit: d272fb14cdff6e473fafeeeba32aba5f560e9e43
+Download method: Git clone
+Local path: dataset/BCCD_Dataset

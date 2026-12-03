@@ -1,0 +1,69 @@
+# Literature Review – Paper 1
+
+## Paper Details
+
+**Title:** A Two Stage Blood Cell Detection and Classification Algorithm Based on Improved YOLOv7 and EfficientNetv2
+
+**Authors:** XinZheng Wang, GuangJian Pan, ZhiGang Hu, AoRu Ge
+
+## 1. Research Objective
+
+The paper proposes a two-stage deep-learning approach for blood-cell detection and classification. Its main objective is to improve the detection of blood cells and the classification of white blood cells.
+
+## 2. Methodology
+
+The proposed approach uses two main stages:
+
+- **Stage 1 – Improved YOLOv7:** Detects blood cells in microscopic blood-smear images.
+- **Stage 2 – Improved EfficientNetv2:** Performs further classification of detected WBC regions.
+
+The authors introduce architectural and loss-function improvements, including attention mechanisms and SIoU loss for detection.
+
+## 3. Datasets
+
+The paper uses BCCD for blood-cell detection and LDWBC, LISC and Raabin datasets for WBC classification.
+
+The authors report using a BCCD split of 218 training, 73 validation and 73 testing images.
+
+## 4. Data Augmentation
+
+The paper discusses image transformations such as translation, rotation and shearing to increase training-data variation.
+
+These transformations are conventional image augmentation methods and are different from synthetic cell-composition generation.
+
+## 5. Main Results
+
+For BCCD detection, the paper reports:
+
+- Average accuracy: 94.7%
+- mAP@0.5: 97.17%
+
+For WBC classification, it reports:
+
+- Average precision: 95.12%
+- Average recall: 97%
+
+The WBC classification figures are reported using LDWBC, LISC and Raabin datasets, not BCCD.
+
+## 6. Relevance to Our Research
+
+This paper is relevant because it studies blood-cell detection using YOLOv7 and includes the BCCD dataset.
+
+However, its main focus is improving the detection architecture and WBC classification. Our project investigates whether synthetic cell-composition data can improve blood-cell detection when only 25% of the real training data is available.
+
+## 7. Research Gap Relevant to Our Work
+
+The paper does not directly answer whether synthetic cell-composition data improves detection under a 25% real-data training constraint.
+
+Our experiment will investigate this question while controlling for possible synthetic-data artefacts.
+
+## 8. Sections Reviewed
+
+- Abstract
+- Introduction
+- Materials and Methods
+- Results
+- Discussion
+- Conclusion
+
+**Note:** This is a working literature-review record. Bibliographic details and exact experimental settings should be checked against the original published paper before final submission.

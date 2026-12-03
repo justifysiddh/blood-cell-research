@@ -1,0 +1,118 @@
+BCCD DATASET ANNOTATION AUDIT
+
+Dataset:
+BCCD
+
+Repository:
+https://github.com/Shenggan/BCCD_Dataset
+
+Git Commit:
+d272fb14cdff6e473fafeeeba32aba5f560e9e43
+
+Dataset Statistics:
+Images: 364
+XML Annotations: 364
+Total Bounding Boxes: 4888
+
+Class Counts:
+RBC: 4155
+WBC: 372
+Platelets: 361
+
+Image-Annotation Pairing:
+All 364 images have matching XML files.
+
+Bounding Box Audit:
+XML files checked: 364
+Bounding boxes checked: 4888
+Missing images: 0
+Invalid boxes: 2
+Boxes outside image boundaries: 0
+
+Invalid Annotations:
+1. BloodImage_00338.xml
+   Class: RBC
+   Coordinates: xmin=504, ymin=337, xmax=504, ymax=337
+
+2. BloodImage_00343.xml
+   Class: RBC
+   Coordinates: xmin=181, ymin=329, xmax=181, ymax=329
+
+Decision:
+Original dataset files will remain unchanged.
+Invalid annotations will be documented.
+Any cleaned annotations will be stored separately.
+IMAGE METADATA AUDIT
+
+Images checked: 364
+Dimension mismatches: 0
+Missing/invalid metadata: 0
+
+Result:
+All 364 image dimensions match their XML metadata.
+EXACT DUPLICATE IMAGE AUDIT
+
+Method: SHA-256 cryptographic hashing
+Images checked: 364
+Unique SHA-256 hashes: 364
+Duplicate groups: 0
+
+Result:
+No exact duplicate image files were found.
+
+Limitation:
+This audit does not detect resized, recompressed,
+or visually similar images.
+NEAR-DUPLICATE IMAGE INVESTIGATION
+
+Candidate pair:
+- BloodImage_00037.jpg (Validation)
+- BloodImage_00038.jpg (Training)
+
+Perceptual hash distance: 4
+
+Pixel comparison:
+- Same dimensions: Yes (640 x 480)
+- Exact pixel match: No
+- Mean pixel difference: 5.749
+- Median pixel difference: 4.0
+- 95th percentile pixel difference: 18.0
+- Pixels with difference <= 5: 35.94%
+- Pixels with difference <= 10: 67.73%
+
+Feature matching:
+- Grayscale correlation: 0.94018
+- ORB keypoints: 124 and 119
+- Good matches (distance <= 40): 18
+- Ratio-test matches: 15
+- RANSAC inliers: 12
+- Homography found: Yes
+
+Visual comparison:
+An aligned overlay was generated and saved as:
+results/near_duplicate_overlay.jpg
+
+Interpretation:
+The two images show strong visual similarity and are a potential cross-split near-duplicate pair. They are not exact pixel duplicates. Further investigation is required before confirming data leakage.
+
+Original images and annotations have not been modified.
+FULL-DATASET PERCEPTUAL HASH AUDIT
+
+Images checked: 364
+Image pairs compared: 66,066
+Screening method: Perceptual hash (pHash)
+Candidate threshold: Distance <= 5
+Candidate pairs found: 1
+
+Candidate pair:
+- BloodImage_00037.jpg (Validation)
+- BloodImage_00038.jpg (Training)
+- pHash distance: 4
+
+Split membership was checked using the original split files.
+The candidate pair appears across the Training and Validation sets.
+
+Interpretation:
+The full-dataset pHash screening identified one potential near-duplicate pair across the Training and Validation sets. This is a possible data leakage risk, but it is not confirmed leakage. The pair requires further review.
+
+No original images or annotations were modified.
