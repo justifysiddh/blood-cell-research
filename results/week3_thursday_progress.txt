@@ -1,0 +1,37 @@
+
+Week 3 - Thursday Progress
+
+1. Conducted initial visual annotation review
+   on six representative BCCD images.
+
+2. Reviewed bounding box placement and class
+   annotations for RBC, WBC and Platelets.
+
+3. Investigated a perceptual near-duplicate
+   candidate across training and validation splits:
+   BloodImage_00037 and BloodImage_00038.
+
+4. Recorded a potential train-validation
+   contamination concern. No split modifications
+   were made.
+
+5. Calculated class distribution in the original
+   training set:
+   RBC: 2382 objects
+   WBC: 214 objects
+   Platelets: 209 objects
+
+6. Calculated the 25% training subset size:
+   51 images out of 205.
+
+7. Prepared a proposed class-aware subset
+   selection methodology.
+
+Current limitations:
+- No final subset selected.
+- No YOLO training performed.
+- No synthetic images generated.
+- Supervisor approval is pending for
+  important experimental decisions.
+
+Original dataset files remain unchanged.

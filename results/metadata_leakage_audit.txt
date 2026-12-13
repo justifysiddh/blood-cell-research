@@ -1,0 +1,46 @@
+# BCCD Dataset Metadata and Leakage Investigation
+
+## 1. Purpose
+An additional metadata consistency check was performed on the BCCD dataset to identify possible inconsistencies before model training.
+
+## 2. XML and Image Filename Check
+- Total XML annotation files checked: 364
+- XML filename mismatches: 0
+- All XML filenames matched their corresponding image filenames.
+
+## 3. Folder Metadata Check
+- Expected folder value: JPEGImages
+- Folder metadata inconsistencies: 3
+
+The following files contained a different folder value:
+
+- BloodImage_00171.xml — RBC
+- BloodImage_00178.xml — RBC
+- BloodImage_00228.xml — RBC
+
+All three files contained only RBC object annotations (13, 12 and 11 respectively). These are folder metadata inconsistencies, not confirmed class-label errors.
+
+## 4. XML Path Check
+- XML paths present: 364
+- Unique XML paths: 364
+- The paths refer to the original dataset environment (/home/pi/detection_dataset/).
+- These paths are machine-specific and will not be treated as local paths during training.
+
+## 5. Image EXIF Check
+- Images checked: 364
+- Images containing EXIF metadata: 0
+
+## 6. Previous Dimension Audit
+- Images checked: 364
+- Dimension mismatches: 0
+- Missing or invalid dimension metadata: 0
+
+## 7. Leakage Investigation Status
+A previously identified perceptual near-duplicate candidate, BloodImage_00037.jpg and BloodImage_00038.jpg, occurs across validation and training splits respectively.
+
+This remains a potential cross-split contamination concern, not confirmed data leakage. No original images, annotations or dataset splits were modified.
+
+## 8. Conclusion
+The additional investigation identified three folder metadata inconsistencies and machine-specific XML paths. No filename mismatches or EXIF metadata were found. These findings have been documented for future preprocessing decisions.
+
+Status: Investigation documented. Original dataset files remain unchanged.

@@ -1,0 +1,78 @@
+# Week 3 Progress Report
+## Blood-Cell Detection Research Internship
+
+### 1. Dataset Metadata Investigation
+
+I performed additional metadata consistency checks on the BCCD dataset.
+
+- Checked all 364 XML annotation files.
+- Found zero XML filename mismatches.
+- Identified three folder metadata inconsistencies.
+- Checked all 364 images for EXIF metadata; none contained EXIF tags.
+- Found that XML paths refer to the original dataset environment.
+- The previous image dimension audit showed zero dimension mismatches.
+
+The three folder inconsistencies were investigated further. All three files contained only RBC annotations. No original files were modified.
+
+### 2. Data Leakage Investigation
+
+I documented the previously identified perceptual near-duplicate candidate:
+
+- BloodImage_00037.jpg
+- BloodImage_00038.jpg
+- Perceptual hash distance: 4
+- The images occur in validation and training splits respectively.
+
+This remains a potential cross-split contamination concern and is not confirmed leakage. The original dataset splits remain unchanged.
+
+### 3. Literature Review
+
+I prepared initial notes for a second research paper related to blood-cell detection using YOLOv11 and morphology-aware feature extraction.
+
+I studied its dataset, methodology, augmentation techniques, reported results and limitations.
+
+The paper is useful as supporting literature, but it does not directly investigate synthetic cell-composition generation at 25% real-data availability.
+
+### 4. Preregistration Review
+
+I reviewed the existing experimental preregistration and the proposed 25% subset selection strategy.
+
+The main unresolved decisions include:
+
+- Final selection method for the 51-image subset.
+- Handling of two invalid zero-area bounding boxes.
+- Policy for the train-validation near-duplicate candidate.
+- Definition of synthetic cell density.
+- Mathematical definition of overlap.
+- Exact mapping of the planned experimental conditions.
+- Final evaluation and compute feasibility checks.
+
+A separate preregistration review document was prepared.
+
+### 5. Current Project Status
+
+Completed:
+- Dataset provenance and initial audits.
+- Additional metadata consistency investigation.
+- Preliminary visual annotation review of six images.
+- Near-duplicate investigation and documentation.
+- Initial notes for two research papers.
+- Draft experimental preregistration and review.
+
+Still pending:
+- Supervisor confirmation of important methodology decisions.
+- Final selection of the 25% training subset.
+- Final experimental configuration mapping.
+- Synthetic image generation.
+- YOLO baseline setup and training.
+- Experimental evaluation.
+
+No synthetic images have been generated and no YOLO training or experimental runs have been performed during this reporting period.
+
+Original dataset images, annotations and splits have not been modified.
+
+### 6. Conclusion
+
+This week mainly focused on dataset quality checks, metadata investigation, literature review and improving the experimental plan. The main objective was to identify possible data issues and clarify the methodology before starting model training.
+
+The preregistration remains a draft pending further verification and supervisor approval.

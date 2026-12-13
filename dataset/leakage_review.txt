@@ -1,0 +1,29 @@
+
+BCCD Dataset - Leakage Review
+
+Dataset: BCCD
+Source commit: d272fb14cdff6e473fafeeeba32aba5f560e9e43
+
+Near-duplicate candidate:
+BloodImage_00037.jpg
+BloodImage_00038.jpg
+
+Split membership:
+BloodImage_00037 -> Validation
+BloodImage_00038 -> Training
+
+Perceptual hash distance: 4
+
+Observation:
+The two images are highly similar and belong to
+different dataset splits. This raises a potential
+train-validation data leakage concern.
+
+Status:
+Potential cross-split contamination.
+Not confirmed as exact duplication.
+
+Action:
+Do not modify the original dataset or split files
+until the issue is reviewed and the handling
+decision is documented.

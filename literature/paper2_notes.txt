@@ -1,0 +1,98 @@
+# Research Paper 2 Notes
+
+## Paper Title
+A Morphology-Aware Multi-Scale Feature Block for YOLOv11 in Blood Cell Detection from Peripheral Blood Smears
+
+**Authors:** Jamshid Khamzaev et al.  
+**Journal:** Computers (2026), 15(12), 939  
+**DOI:** 10.3390/computers15120939  
+**Published:** 11 December 2026
+
+## 1. Objective of the Paper
+
+The paper proposes a new feature extraction block called MD-MFE (Morphology-aware Dynamic Multi-scale Feature Extraction) for YOLOv11.
+
+The main objective is to improve blood-cell detection by combining multi-scale features and edge information. This is useful because blood cells can be small, overlapping and difficult to distinguish due to their shapes and boundaries.
+
+## 2. Dataset Used
+
+The authors used BloodCell-DS v1.0, containing:
+
+- 3,000 original labelled blood-smear images.
+- 2,000 augmented copies of training images.
+- Five object classes.
+- Images collected from one clinical laboratory and four open-access sources.
+
+The open-access sources include BCCD, ALL-IDB, Raabin-WBC and a Kaggle blood-cell image collection. BCCD contributed 364 images to the combined dataset.
+
+## 3. Methodology
+
+The proposed MD-MFE block is added to the YOLOv11 architecture.
+
+Its main components include:
+
+- Multi-scale convolution branches.
+- Sobel and Scharr edge filters.
+- Edge-guided feature recalibration.
+- CBAM attention.
+- A learned residual gate.
+
+The authors also applied conventional image augmentation, including rotation, horizontal and vertical flipping, scaling, shearing, and brightness and contrast changes.
+
+## 4. Training Setup
+
+- Model: YOLOv11-s and other comparison detectors.
+- Input image size: 640 × 640.
+- Batch size: 16.
+- Training epochs: 200, with early stopping.
+- Evaluation: 300 unaugmented test images.
+- Hardware: NVIDIA RTX 5070 Ti GPU with 16 GB memory.
+- One training run per model.
+
+## 5. Main Results
+
+The proposed YOLOv11 + MD-MFE model reported:
+
+- Precision: 0.94
+- Recall: 0.95
+- F1-score: 0.94
+- mAP@0.5: 0.97
+- Mean IoU: 0.92
+
+Plain YOLOv11 reported mAP@0.5 of 0.95.
+
+These results are descriptive because each model was trained only once.
+
+## 6. Limitations
+
+1. Only one training run was performed per model.
+2. Results were not evaluated across multiple random seeds.
+3. The authors acknowledge possible duplicate images between some data sources.
+4. The contribution of individual feature components cannot be established confidently from single-run results.
+5. The proposed model requires more computational resources than plain YOLOv11.
+6. The study does not investigate synthetic cell-composition generation at a fixed real-data percentage.
+
+## 7. Relevance to My Research Project
+
+My research focuses on understanding when synthetic cell-composition data helps blood-cell detection when only 25% of real training data is available.
+
+This paper is useful because:
+
+- It also studies blood-cell detection.
+- It includes BCCD images among its data sources.
+- It discusses image augmentation and possible duplicate-data concerns.
+- It highlights the importance of controlled experiments and repeated runs.
+
+However, this paper does not directly answer my research question because its main focus is a YOLOv11 architecture improvement rather than synthetic cell-composition data.
+
+## 8. What I Learned
+
+I learned how multi-scale feature extraction and edge information can help detect blood cells. I also understood why duplicate-image checks, independent test data and repeated training runs are important for reliable experimental results.
+
+## 9. Reference
+
+Khamzaev et al. (2026). A Morphology-Aware Multi-Scale Feature Block for YOLOv11 in Blood Cell Detection from Peripheral Blood Smears. Computers, 15(12), 939.
+
+DOI: https://doi.org/10.3390/computers15120939
+
+**Status:** Initial paper review notes prepared. Further critical reading and comparison with the first paper are still required.
