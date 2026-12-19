@@ -1,0 +1,15 @@
+AFFINE SIMILARITY INVESTIGATION
+Pair: BloodImage_00037 <-> BloodImage_00038
+Method: ORB + RANSAC affine partial transformation
+Good matches: 15
+Affine inliers: 14/15
+Inlier ratio: 0.9333
+Valid overlap fraction: 0.9946
+NCC: 0.9482
+MAE: 4.4386
+RMSE: 7.0671
+Aligned SSIM: 0.8678
+
+NOTE: Metrics are calculated on the eroded valid overlap.
+These measurements are diagnostic and do not alone
+establish that the images are duplicates.

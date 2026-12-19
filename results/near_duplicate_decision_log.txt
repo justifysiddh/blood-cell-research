@@ -1,0 +1,46 @@
+BCCD NEAR-DUPLICATE INVESTIGATION DECISION LOG
+
+Review date: 15 December 2026
+
+Candidate pair:
+- BloodImage_00037.jpg — Validation
+- BloodImage_00038.jpg — Training
+
+Investigation:
+- Total images checked: 364
+- Total image pairs compared: 66,066
+- pHash threshold: <= 5
+- Candidate pairs: 1
+- pHash distance: 4
+
+Homography investigation:
+- Inliers: 12/15
+- Inlier ratio: 0.8000
+- Convex hull frame coverage: 0.0481
+- Aligned SSIM: 0.7363
+
+Affine investigation:
+- Inliers: 14/15
+- Inlier ratio: 0.9333
+- Valid overlap fraction: 0.9946
+- NCC: 0.9482
+- MAE: 4.4386
+- RMSE: 7.0671
+- Aligned SSIM: 0.8678
+
+Visual review:
+The two images show strong visual similarity in cellular arrangement and background structures. Affine alignment produces a substantially stronger match than homography alignment.
+
+Current assessment:
+Strong suspected near-duplicate. The available evidence does not yet establish a confirmed duplicate under the suggested SSIM >= 0.9 or >= 50 inlier criteria.
+
+Decision:
+Pending supervisor review. No image has been excluded. Original images and split files remain unchanged.
+
+Next action:
+Obtain supervisor review before changing the training split or generating the 25% subsets.
+
+Reports:
+- results/near_duplicate_investigation_v1.txt
+- results/near_duplicate_investigation_v2.txt
+- results/affine_similarity_report.txt

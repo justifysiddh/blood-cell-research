@@ -1,0 +1,22 @@
+BCCD ZERO-AREA ANNOTATION DECISION LOG
+
+Review date: 15 December 2026
+
+1. Image: BloodImage_00338.jpg
+   XML: BloodImage_00338.xml
+   Class: RBC
+   Coordinates: xmin=504, ymin=337, xmax=504, ymax=337
+   Split: Validation
+   Visual finding: No identifiable blood cell at the marked coordinate.
+   Decision: Delete zero-area annotation.
+
+2. Image: BloodImage_00343.jpg
+   XML: BloodImage_00343.xml
+   Class: RBC
+   Coordinates: xmin=181, ymin=329, xmax=181, ymax=329
+   Split: Training
+   Visual finding: No identifiable blood cell at the marked coordinate.
+   Decision: Delete zero-area annotation.
+
+Both original XML files remain unchanged.
+Decisions are recorded separately for auditability.

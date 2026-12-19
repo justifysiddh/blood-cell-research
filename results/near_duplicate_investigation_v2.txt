@@ -1,0 +1,17 @@
+========== NEAR-DUPLICATE INVESTIGATION V2 ==========
+Images checked: 364
+Image pairs compared: 66066
+pHash candidate threshold: <= 5
+Candidate pairs: 1
+
+PAIR: BloodImage_00037 <-> BloodImage_00038
+pHash distance: 4
+Split membership: val <-> train
+Homography: inliers=12/15; inlier_ratio=0.8000; convex_hull_frame_coverage=0.0481
+Aligned SSIM: 0.7363
+Homography-aligned annotation comparison:
+  Platelets: A-to-aligned-B mean best IoU=0.0864; A boxes=2; aligned B boxes=2
+  RBC: A-to-aligned-B mean best IoU=0.1104; A boxes=27; aligned B boxes=25
+  WBC: A-to-aligned-B mean best IoU=0.0159; A boxes=1; aligned B boxes=1
+
+NOTE: pHash candidates are not confirmed duplicates. Convex-hull coverage measures the area enclosed by inlier points as a fraction of image A. Annotation IoU is directional best-match after homography transformation, not one-to-one matching. This is a diagnostic, not a final duplicate verdict.

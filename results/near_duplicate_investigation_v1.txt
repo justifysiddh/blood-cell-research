@@ -1,0 +1,17 @@
+========== NEAR-DUPLICATE INVESTIGATION V1 ==========
+Images checked: 364
+Image pairs compared: 66066
+pHash candidate threshold: <= 5
+Candidate pairs: 1
+
+PAIR: BloodImage_00037 <-> BloodImage_00038
+pHash distance: 4
+Split membership: val <-> train
+Homography: inliers=12/15; inlier_ratio=0.8000
+aligned SSIM=0.7284
+Annotation comparison:
+  Platelets: A-to-B mean best IoU=0.6165; A boxes=2; B boxes=2
+  RBC: A-to-B mean best IoU=0.6369; A boxes=27; B boxes=25
+  WBC: A-to-B mean best IoU=0.8285; A boxes=1; B boxes=1
+
+NOTE: pHash candidates are not confirmed duplicates. Annotation IoU uses directional best-match scores, not one-to-one matching.

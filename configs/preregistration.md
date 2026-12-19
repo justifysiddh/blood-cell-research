@@ -58,6 +58,70 @@ When does synthetic cell-composition data improve blood-cell detection when only
 
 
 
+## Annotation Audit V1 (15 December 2026)
+
+An exhaustive annotation audit was performed across all 364 BCCD XML annotation files.
+
+- Total images and XML files checked: 364 each.
+- Total annotated bounding boxes: 4,888.
+- Invalid zero-area boxes identified: 2.
+- Missing images: 0.
+- Out-of-bound boxes: 0.
+- XML parse errors: 0.
+
+The two invalid annotations were:
+
+- BloodImage_00338.xml, object 13, RBC, validation split, coordinates (504, 337, 504, 337).
+- BloodImage_00343.xml, object 4, RBC, training split, coordinates (181, 329, 181, 329).
+
+Both locations were visually reviewed. No identifiable cell was visible at either marked coordinate. The decisions are documented in results/zero_area_box_decisions.txt.
+
+The original XML annotations were not modified. Deletion is designated for the future audited annotation version, not applied to the original dataset.
+
+Audit report: results/annotation_audit_v1.txt
+
+Audit report SHA-256:
+e93c4f284be9e58fe2eee180d250d8cdb74fc990b30adeeb33e1d0fc85c1ea1b
+
+## Near-Duplicate Investigation (15 December 2026)
+
+An exhaustive perceptual-hash comparison was performed across all 364 images, covering 66,066 image pairs.
+
+One candidate pair was identified:
+
+- BloodImage_00037.jpg (validation split)
+- BloodImage_00038.jpg (training split)
+- Perceptual hash distance: 4.
+
+Further alignment investigation produced the following measurements:
+
+- Homography investigation V1:
+- Homography inliers: 12/15 (0.8000).
+- Homography aligned SSIM: 0.7284.
+
+Homography investigation V2:
+- Homography inliers: 12/15 (0.8000).
+- Homography aligned SSIM: 0.7363.
+- Homography convex hull coverage: 0.0481.
+- Affine inliers: 14/15 (0.9333).
+- Affine valid overlap fraction: 0.9946.
+- Normalized cross-correlation (NCC): 0.9482.
+- Mean absolute error (MAE): 4.4386.
+- Root mean square error (RMSE): 7.0671.
+- Affine aligned SSIM: 0.8678.
+
+The pair shows strong visual and affine-alignment similarity. However, the available evidence does not meet the suggested SSIM >= 0.9 or >= 50 inlier criteria. It is therefore classified as a suspected near-duplicate, not a confirmed duplicate.
+
+The decision is pending supervisor review. No image has been excluded, and the original dataset splits remain unchanged.
+
+The 25% subset generation remains on hold until the near-duplicate decision is finalized.
+
+Reports:
+- results/near_duplicate_investigation_v1.txt
+- results/near_duplicate_investigation_v2.txt
+- results/affine_similarity_report.txt
+- results/near_duplicate_decision_log.txt
+
 ## 3. Hypotheses
 
 

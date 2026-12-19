@@ -1,0 +1,19 @@
+BCCD ANNOTATION AUDIT MANIFEST
+Date: 15 December 2026
+
+Report: results/annotation_audit_v1.txt
+Version: annotation-audit-v1
+
+XML files checked: 364
+Bounding boxes checked: 4888
+Invalid boxes: 2
+Out-of-bound boxes: 0
+Missing images: 0
+XML parse errors: 0
+
+SHA-256:
+e93c4f284be9e58fe2eee180d250d8cdb74fc990b30adeeb33e1d0fc85c1ea1b
+
+Original dataset XML files were not modified.
+Visual decisions are documented separately in:
+results/zero_area_box_decisions.txt

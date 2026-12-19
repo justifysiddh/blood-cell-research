@@ -1,0 +1,33 @@
+========== BCCD EXHAUSTIVE ANNOTATION AUDIT ==========
+XML files checked: 364
+Bounding boxes checked: 4888
+Invalid boxes: 2
+Out-of-bound boxes: 0
+Missing images: 0
+XML parse errors: 0
+
+CLASS COUNTS:
+Platelets: 361
+RBC: 4155
+WBC: 372
+
+BOX COUNTS BY SPLIT:
+train: 2805
+val: 1138
+test: 945
+UNASSIGNED: 0
+
+INVALID BOX DETAILS:
+BloodImage_00338.xml | object 13 | class=RBC | split=val | coords=(504.0, 337.0, 504.0, 337.0)
+BloodImage_00343.xml | object 4 | class=RBC | split=train | coords=(181.0, 329.0, 181.0, 329.0)
+
+OUT-OF-BOUND BOX DETAILS:
+None
+
+MISSING IMAGE DETAILS:
+None
+
+XML PARSE ERRORS:
+None
+
+Audit finished. Original XML files were not modified.
